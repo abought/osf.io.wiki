@@ -1,6 +1,5 @@
 # OSF
 
-
 ## Development
 - `master` Build Status: [![Build Status](https://travis-ci.org/CenterForOpenScience/osf.io.svg?branch=master)](https://travis-ci.org/CenterForOpenScience/osf.io)
 - `develop` Build Status: [![Build Status](https://travis-ci.org/CenterForOpenScience/osf.io.svg?branch=master)](https://travis-ci.org/CenterForOpenScience/osf.io)
@@ -13,7 +12,7 @@ Solutions to many common issues may be found at the [OSF Developer Docs](http://
 
 ## Running the OSF
 
-If you have already installed all of the required services and python packages, then you can start a working local 
+If you have already installed all of the required services and Python packages, then you can start a working local 
 test server with the following sequence:
 
 ```bash
@@ -42,7 +41,7 @@ TODO: Waterbutler
 
 ## Installation
 
-These instructions assume a working knowledge of package managers and the command line. 
+These instructions assume a working knowledge of package managers and the command line.
 For a detailed step-by-step walkthrough suitable for new programmers, consult the [COS Development Docs](http://cosdev.readthedocs.org/en/latest/osf/setup.html).
 
 ### Pre-requisites
@@ -53,19 +52,12 @@ Before attempting to run OSF setup commands, be sure that your system meets the 
 
 The following packages must be installed:
 
-- [XCode](https://developer.apple.com/xcode/downloads/)  (Open XCode at least once in order to accept the license)
-    - Xcode command line tools: `xcode-select --install` must also be run separately, even on 10.10.3, otherwise will get First error: "include libxml/xmlversion.h" error 
-
-- [Homebrew](http://brew.sh/) package manager
-    - Run `brew update` and `brew upgrade` at least once???
-- Check if Java is installed (TODO: Write instructions?)
-    -   `brew install Caskroom cask/java` (may need to enter a password)
-- Python (2.7.x) (may already be installed on Mac OS)  - I did `brew install python` to make sure a local and up to date copy was available, but sudo easy_install pip is probably acceptable alternative)
-    - pip (`easy_install pip`)
-    - virtualenv
-
-Then follow osf quickstart instructions from there...
-
+- [XCode](https://developer.apple.com/xcode/downloads/) command line tools (`xcode-select --install`)
+- [Homebrew](http://brew.sh/) package manager (run `brew update` and `brew upgrade --all` before running installation)
+- Java (if not installed yet, run `brew install Caskroom/cask/java`)
+- Python 2.7
+    - pip
+    - virtualenv (`pip install virtualenv`)
 
 
 #### Linux
@@ -74,26 +66,35 @@ TODO: Mention GPG etc
 
 
 
-
-
-
-
-
 ## Quickstart
 
 These instructions should work on Mac OSX >= 10.7
 
-- Create your virtualenv.
+- Clone the OSF repository to your computer. Change to that folder before running the commands below.
+- Create and activate your virtualenv.
 ```
 virtualenv env
 source env/bin/activate
 ```
 
-- Copy `website/settings/local-dist.py` to `website/settings/local.py.`  NOTE: This is your local settings file, which overrides the settings in `website/settings/defaults.py`. It will not be added to source control, so change it as you wish.
+- Copy `website/settings/local-dist.py` to `website/settings/local.py.`  NOTE: This is your local settings file, 
+which overrides the settings in `website/settings/defaults.py`. It will not be added to source control, so change 
+it as you wish.
 
 ```bash
 $ cp website/settings/local-dist.py website/settings/local.py
 ```
+
+- On MacOSX with [homebrew](http://brew.sh/), there is a script that should automate much of the install process:
+
+```bash
+$ pip install invoke
+$ invoke setup
+```
+
+To verify that your installation, follow the instructions to load the OSF and run unit tests. (TODO: add links)
+
+
 
 - You will need to:
     - Create local.py files for addons that need them.
@@ -107,16 +108,10 @@ $ cp website/settings/local-dist.py website/settings/local.py
     - Install node and bower packages.
     - Build assets.
 
-- To do so, on MacOSX with [homebrew](http://brew.sh/) (click link for homebrew installation instructions), run:
-
-```bash
-$ pip install invoke
-$ invoke setup
-```
-
 - On Linux systems, you may have to install python-pip, TokuMX, libxml2, libxslt, elasticsearch, and GPG manually before running the above commands.
 
-- If invoke setup hangs when 'Generating GnuPG key' (especially under linux), you may need to install some additonal software to make this work. For apt-getters this looks like:
+- If invoke setup hangs when 'Generating GnuPG key' (especially under linux), you may need to install some 
+additonal software to make this work. For apt-getters this looks like:
 
 ```bash
 sudo apt-get install rng-tools
@@ -422,3 +417,10 @@ $ invoke server --live
 
 This will make your browser automatically refresh whenever a code change is made.
 
+## Troubleshooting
+### Trying to install libxml fails with error
+
+If libxml installation fails with the error
+
+
+"include libxml/xmlversion.h" 
